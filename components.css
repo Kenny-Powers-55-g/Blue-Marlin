@@ -94,7 +94,7 @@ button { cursor: pointer; }
 /* Steps */
 .steps { display: grid; gap: 24px; margin-block: 32px; }
 .step { display: flex; gap: 16px; }
-.step-icon { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%; background: var(--footer); color: #fff; }
+.step-icon { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%; background: var(--dark); color: #fff; }
 .step h3 { font-size: var(--text-base); line-height: 24px; font-weight: 700; margin-bottom: 4px; }
 .step p:last-child { color: var(--muted); font-size: var(--text-sm); line-height: 20px; }
 
@@ -112,7 +112,7 @@ button { cursor: pointer; }
 .location-card .btn + .btn { margin-top: 8px; }
 
 /* Footer */
-.footer { padding-block: 48px; background: var(--footer); color: #fff; font-size: var(--text-sm); line-height: 20px; }
+.footer { padding-block: 48px; background: var(--navy); color: #fff; font-size: var(--text-sm); line-height: 20px; }
 .footer-grid { display: grid; gap: 32px; }
 .footer .h4 { margin-bottom: 16px; font-weight: 600; }
 .footer-soft { color: rgb(255 255 255 / .85); }
@@ -226,7 +226,8 @@ button { cursor: pointer; }
 .about-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-block: 24px; }
 .fact { display: flex; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--muted); font-size: var(--text-sm); line-height: 1.35; }
-.fact .icon { width: 20px; height: 20px; color: var(--primary); }
+.fact .icon { width: 20px; height: 20px; color: var(--dark); }
+.about .tag { border-color: var(--dark); background: var(--dark); color: #fff; }
 .fact strong { display: block; color: var(--ink); font-weight: 600; }
 @media (max-width: 479px) { .about-actions .btn { width: 100%; } }
 @media (min-width: 1024px) { .about { grid-template-columns: 1fr 1fr; gap: 48px; } }
@@ -234,7 +235,6 @@ button { cursor: pointer; }
 /* Colour bands: white is kept for cards, so they stand out */
 .section-navy { background: var(--navy); color: #fff; }
 .section-gray { background: var(--gray); }
-.section-dark { background: var(--footer); }
 .section-navy .perk .icon-lg { color: #9cc6ea; }
 .section-navy .perk p { color: #fff; }
 .header { background: var(--navy); border-bottom-color: rgb(255 255 255 / .15); color: #fff; }
@@ -243,7 +243,7 @@ button { cursor: pointer; }
 .header .menu { color: var(--ink); }
 .header .menu :focus-visible { outline-color: var(--primary); }
 .header-row > :last-child .btn { border-color: rgb(255 255 255 / .6); }
-.panel { margin-inline: auto; padding: 24px 20px; border-radius: var(--r-2xl); background: var(--surface); box-shadow: var(--shadow-md); }
+.panel { margin-inline: auto; border: 1px solid var(--line); padding: 24px 20px; border-radius: var(--r-2xl); background: var(--surface); box-shadow: var(--shadow-md); }
 @media (min-width: 768px) { .panel { padding: 40px; } }
 @media (max-width: 767px) {
   .hero { background: var(--navy); color: #fff; }

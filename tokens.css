@@ -2,7 +2,7 @@
 :root {
   /* Brand */
   --primary: #1d5fa6;          /* main buttons, links, icons, outlines */
-  --navy: #123a69;             /* header, phone banner, What you get */
+  --navy: #123a69;             /* header, phone banner, What you get, footer */
   --gray: #e6e9ec;             /* About section, notes, hover */
   --accent: #134a86;           /* text on the white hero button */
   --on-brand: #ffffff;         /* text on primary and accent */
@@ -14,7 +14,7 @@
   --page: #ffffff;             /* page background, Unit sizes, phone location area */
   --band: #f1f3f5;             /* tags */
   --surface: #ffffff;          /* cards, header, plain sections */
-  --footer: #2a3441;             /* dark gray: Measure section, footer, step circles */
+  --dark: #2a3441;             /* dark gray, small details only: step circles, labels, small icons */
   --star: #fbbc05;
 
   /* Type */
