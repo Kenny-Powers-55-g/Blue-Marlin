@@ -5,7 +5,8 @@ import bpy,sys,math,bmesh
 from mathutils import Vector
 from math import sin,cos,pi,radians
 name,L,W=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]);SPP=int(sys.argv[4]);RX=int(sys.argv[5]);RY=RX*2//3
-H=15.0
+DW=12.0;DH=12.0 if L==30 else 14.0      # door width and height
+H=DH+2.4
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene;col=sc.collection
 def lin(h):
@@ -244,7 +245,7 @@ box(.36,L+.5,W+.02,W+.5,0,H-.01,WALL);ribs('y',W,.5,L)
 box(L,L+.49,.02,W+.01,0,H-.012,WALL);ribs('x',L,0,W)
 box(.46,L-.12,W-.1,W+.6,H,H+.3,TRIM,.05);box(L-.1,L+.6,-.1,W+.6,H,H+.3,TRIM,.05)
 box(0,L+.5,-.35,0,0,.45,TRIM,.05)            # cut line of the near wall
-nd=2 if W>20 else 1;bay=W/nd;J=1.0;DH=13.2
+nd=2 if W>20 else 1;bay=W/nd;J=(bay-DW)/2
 for d in range(nd):                          # door frame(s), door rolled up
     y0=d*bay
     box(-.35,.35,y0+(-.1 if d==0 else .003),y0+J,.004,H-.01,WALL,.05);box(-.35,.35,y0+bay-J,y0+bay+(.1 if d==nd-1 else -.003),.004,H-.01,WALL,.05)

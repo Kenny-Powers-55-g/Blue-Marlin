@@ -269,7 +269,7 @@ button { cursor: pointer; }
 .size { width: 100%; max-width: 384px; padding: 16px 16px 24px; text-align: center; }
 .size img { display: block; width: 100%; height: auto; margin-bottom: 12px; }
 .size .copy { margin: 4px 0 0; }
-.size-shown { margin: 8px 0 0; color: var(--ink); font-size: var(--text-sm); font-weight: 600; }
+.size-door { margin: 8px 0 0; color: var(--ink); font-size: var(--text-sm); font-weight: 600; }
 .sizes-note { max-width: 60ch; margin: 32px auto 0; color: var(--muted); font-size: var(--text-sm); text-align: center; }
 .sizes-call { margin: 24px 0 0; text-align: center; }
 @media (max-width: 1023px) { .size { max-width: 460px; } }
