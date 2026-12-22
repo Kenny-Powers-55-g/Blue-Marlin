@@ -263,3 +263,17 @@ button { cursor: pointer; }
   .location-map { position: static; display: block; height: 320px; background: var(--line); }
   .location-card { max-width: none; margin-top: 16px; }
 }
+
+/* Unit sizes: each plan is drawn at 4px per foot (2px on phones) */
+.sizes { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin: 0; padding: 0; list-style: none; }
+.size { width: 100%; max-width: 320px; padding: 24px; text-align: center; }
+.size-plan { display: flex; align-items: center; justify-content: center; height: 128px; margin-bottom: 16px; }
+.size-plan span { width: calc(var(--l) * 4px); height: calc(var(--w) * 4px); border: 2px solid var(--primary); border-radius: 3px; background: rgb(29 95 166 / .12); }
+.sizes-call { margin: 40px 0 0; text-align: center; }
+.size .copy { margin: 4px 0 0; }
+@media (max-width: 639px) {
+  .sizes { gap: 12px; }
+  .size { display: grid; grid-template-columns: 124px 1fr; column-gap: 20px; align-content: center; max-width: none; padding: 16px; text-align: left; }
+  .size-plan { grid-row: 1 / span 3; height: 64px; margin: 0; align-self: center; }
+  .size-plan span { width: calc(var(--l) * 2px); height: calc(var(--w) * 2px); }
+}
