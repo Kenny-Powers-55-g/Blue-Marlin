@@ -54,7 +54,7 @@ Headings use **Montserrat** (700, or 800 in the offer card) with slightly tight 
 
 1. **Promo bar:** one offer, can be closed.
 2. **Header:** menu left, logo centred, account right. All links sit in the menu, at every size.
-3. **Hero:** photo with a dark fade from left (75% black) to right (10%). Text left, offer card right. On phones the photo and offer come first, with the text below on a light background.
+3. **Hero:** photo with a dark blue fade behind the text on the left, clear on the right. An offer card can sit on the right. On phones the photo and offer come first, with the text below on a light background.
 4. **Quick-start bar:** two or three choices and a button.
 5. **Why choose us:** six cards with an icon, a short title and "Learn more", which opens a sentence.
 6. **About:** tag, heading, rating, copy, four facts and two buttons. Photo gallery alongside.

@@ -16,6 +16,6 @@ The website for Blue Marlin Boat and RV Storage in Houma, Louisiana. Open `index
 
 - Street number, phone number, email and opening hours
 - Prices and what each space includes
-- Logo and photos of the facility (`images/hero.svg` is a plain stand-in)
+- Logo and more photos of the facility
 
 Icons are from [Lucide](https://lucide.dev) (ISC licence). Montserrat and Open Sans are under the SIL Open Font License.
