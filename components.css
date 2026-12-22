@@ -278,3 +278,6 @@ button { cursor: pointer; }
   html { scroll-padding-bottom: calc(81px + env(safe-area-inset-bottom)); }
   .menu { max-height: calc(100dvh - 145px - env(safe-area-inset-bottom)); overflow-y: auto; }
 }
+
+/* Location card: call-first note */
+.call-first { margin-block: 16px; padding: 10px 12px; border-radius: var(--r-lg); background: var(--page); color: var(--ink); font-size: var(--text-sm); font-weight: 600; line-height: 1.45; text-wrap: balance; }
