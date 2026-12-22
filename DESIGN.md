@@ -1,6 +1,6 @@
 # Design guide
 
-The look: a plain, trustworthy local-business site. White and very light grey sections, one strong red, dark charcoal accents, thin borders and soft shadows. Bold geometric headings sit over quiet grey body copy. Every section leads to a button or a phone number.
+The look: a plain, trustworthy local-business site. White and very light grey sections, one strong blue, slate gray accents, thin borders and soft shadows. Bold geometric headings sit over quiet grey body copy. Every section leads to a button or a phone number.
 
 Exact values live in `tokens.css`.
 
@@ -8,20 +8,20 @@ Exact values live in `tokens.css`.
 
 | Token | Value | Use |
 |---|---|---|
-| `--primary` | #cc242a | Standard buttons, links, icons, outlines |
-| `--accent` | #db0a0a | Promo bar, the most important button in a section, sale prices |
+| `--primary` | #1d5fa6 | Standard buttons, links, icons, outlines |
+| `--accent` | #134a86 | Promo bar, the most important button in a section, sale prices |
 | `--ink` | #141b24 | Headings and strong text |
 | `--muted` | #5d6d83 | Body copy, captions, small labels |
 | `--line` | #e1e7ef | All borders and dividers |
 | `--page` | #f9fafb | Tinted sections, card headers |
 | `--band` | #f3f4f6 | Quick-start bar, section tags |
-| `--slate` | #364153 | Account button |
-| `--charcoal` | #3a3a3a | Second button in a pair |
-| `--footer` | #2d2d2d | Footer, step circles |
-| `--promo-ink`, `--promo-band` | #1a3d6e, #70b2db | The hero offer card only |
+| `--slate` | #4a5768 | Account button |
+| `--charcoal` | #4a5768 | Second button in a pair |
+| `--footer` | #2a3441 | Footer, step circles |
+| `--promo-ink`, `--promo-band` | #123a69, #9cc6ea | The hero offer card only |
 
-- Red marks things to click and prices on sale. Keep it out of body copy and large backgrounds, apart from the promo bar.
-- Blue appears only in the offer card, so the offer stands out from everything else.
+- The palette is blue, white and gray. Blue marks things to click and prices on sale. Keep it out of body copy.
+- Light blue appears only in the offer card, so the offer stands out from everything else.
 
 ## Type
 
@@ -69,7 +69,7 @@ Headings use **Montserrat** (700, or 800 in the offer card) with slightly tight 
 |---|---|
 | `btn btn-accent btn-lg` | The main action of the hero or a section |
 | `btn` | Standard action |
-| `btn btn-dark` | The softer choice next to a red button |
+| `btn btn-dark` | The softer choice next to a blue button |
 | `btn btn-outline` | Phone number, or a second action |
 | `btn-quiet` | Header controls |
 
@@ -83,10 +83,10 @@ Cards fade in and rise 20px over 0.5s, 0.1s apart, once, as they scroll into vie
 
 - Photos: real, daylight, eye-level or aerial shots of the actual place. One warm photo of people.
 - Product pictures: a single object at an angle on a plain light background, all from the same viewpoint.
-- Icons: Lucide outline icons, 2px line, in red. 32px in feature cards, 16 to 20px elsewhere.
+- Icons: Lucide outline icons, 2px line, in blue. 32px in feature cards, 16 to 20px elsewhere.
 
 ## Readability
 
-- Text in the blue offer band is dark. White on that blue is hard to read.
+- Text in the blue offer band is dark. White on that light blue is hard to read.
 - Prices and buttons line up across product cards of different lengths.
 - Keep body text at `--muted` or darker, so it stays readable on tinted sections.

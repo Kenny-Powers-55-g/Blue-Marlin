@@ -1,12 +1,12 @@
 /* Design tokens. Change the "Brand" block to re-colour the whole site. */
 :root {
   /* Brand */
-  --primary: #cc242a;          /* main buttons, links, icons, outlines */
-  --accent: #db0a0a;           /* promo bar, hero button, sale prices, final call to action */
+  --primary: #1d5fa6;          /* main buttons, links, icons, outlines */
+  --accent: #134a86;           /* promo bar, hero button, sale prices, final call to action */
   --on-brand: #ffffff;         /* text on primary and accent */
-  --promo-ink: #1a3d6e;        /* headline in the hero offer card */
-  --promo-label: #e0231b;      /* small label in the offer card */
-  --promo-band: #70b2db;       /* band in the offer card */
+  --promo-ink: #123a69;        /* headline in the hero offer card */
+  --promo-label: #1d5fa6;      /* small label in the offer card */
+  --promo-band: #9cc6ea;       /* band in the offer card */
 
   /* Neutrals */
   --ink: #141b24;              /* headings and strong text */
@@ -15,10 +15,10 @@
   --page: #f9fafb;             /* tinted sections and card headers */
   --band: #f3f4f6;             /* quick-start bar, tags */
   --surface: #ffffff;          /* cards, header, plain sections */
-  --slate: #364153;            /* account button */
-  --charcoal: #3a3a3a;         /* secondary button */
-  --charcoal-hover: #2a2a2a;
-  --footer: #2d2d2d;           /* footer, step circles */
+  --slate: #4a5768;            /* account button */
+  --charcoal: #4a5768;         /* secondary button */
+  --charcoal-hover: #3a4554;
+  --footer: #2a3441;           /* footer, step circles */
   --chip: #f1f5f9;
   --chip-line: #e2e8f0;
   --chip-ink: #45556c;
