@@ -2,15 +2,17 @@
 :root {
   /* Brand */
   --primary: #1d5fa6;          /* main buttons, links, icons, outlines */
+  --navy: #123a69;             /* header, phone banner, What you get */
+  --gray: #e6eaef;             /* About section */
   --accent: #134a86;           /* text on the white hero button */
   --on-brand: #ffffff;         /* text on primary and accent */
 
   /* Neutrals */
   --ink: #141b24;              /* headings and strong text */
-  --muted: #5d6d83;            /* body copy and captions */
-  --line: #e1e7ef;             /* every border and divider */
-  --page: #f9fafb;             /* tinted sections and card headers */
-  --band: #f3f4f6;             /* quick-start bar, tags */
+  --muted: #46566c;            /* body copy and captions */
+  --line: #c9d5e2;             /* every border and divider */
+  --page: #dce6f1;             /* tinted sections and card headers */
+  --band: #eef3f8;             /* quick-start bar, tags */
   --surface: #ffffff;          /* cards, header, plain sections */
   --footer: #2a3441;           /* footer, step circles */
   --star: #fbbc05;

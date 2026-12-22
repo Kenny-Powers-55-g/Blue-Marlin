@@ -231,3 +231,26 @@ button { cursor: pointer; }
 .fact strong { display: block; color: var(--ink); font-weight: 600; }
 @media (max-width: 479px) { .about-actions .btn { width: 100%; } }
 @media (min-width: 1024px) { .about { grid-template-columns: 1fr 1fr; gap: 48px; } }
+
+/* Colour bands: white is kept for cards, so they stand out */
+.section-navy { background: var(--navy); color: #fff; }
+.section-gray { background: var(--gray); }
+.section-navy .perk .icon-lg { color: #9cc6ea; }
+.section-navy .perk p { color: rgb(255 255 255 / .82); }
+.header { background: var(--navy); border-bottom-color: rgb(255 255 255 / .15); color: #fff; }
+.header .logo small { color: rgb(255 255 255 / .8); }
+.header .btn-quiet { color: var(--ink); }
+.header .menu { color: var(--ink); }
+.header .menu :focus-visible { outline-color: var(--primary); }
+.header-row > :last-child .btn { border-color: rgb(255 255 255 / .6); }
+.panel { margin-inline: auto; padding: 24px 20px; border-radius: var(--r-2xl); background: var(--surface); box-shadow: var(--shadow-md); }
+@media (min-width: 768px) { .panel { padding: 40px; } }
+@media (max-width: 767px) {
+  .hero { background: var(--navy); color: #fff; }
+  .hero .lead { color: rgb(255 255 255 / .88); }
+  .hero .tag { background: rgb(255 255 255 / .15); border-color: rgb(255 255 255 / .3); }
+  .btn-hero { border-color: #fff; background: #fff; color: var(--accent); }
+  .btn-hero:hover { background: #e4edf7; }
+  .callbar { background: var(--gray); }
+  .callbar .btn-outline { background: #fff; }
+}
