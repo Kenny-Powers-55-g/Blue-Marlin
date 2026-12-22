@@ -232,7 +232,9 @@ def person(x,y):  # 5 ft 10 in
     tube((x,y,4.6),(x,y,5.1),.17,PERS,14);ball((x,y,5.42),.36,PERS,(1.05,.88,1.15))
 
 # ---------- the unit ----------
-box(-7,L+.6,-.6,W+.6,-.6,0,CONC,.05)
+BOTH=name=='60x15'                          # doors at both ends
+XE=L+7 if BOTH else L+.6
+box(-7,XE,-.6,W+.6,-.6,0,CONC,.05)
 for gx in range(10,int(L),10):box(gx-.03,gx+.03,0,W,0,.012,DARK)
 box(-.02,.5,0,W,0,.02,DARK)
 def ribs(ax,p,a,b):
@@ -242,7 +244,8 @@ def ribs(ax,p,a,b):
         if ax=='y':box(c-.12,c+.12,p-.09,p,0,H,WALL,.04)
         else:box(p-.09,p,c-.12,c+.12,0,H,WALL,.04)
 box(.36,L+.5,W+.02,W+.5,0,H-.01,WALL);ribs('y',W,.5,L)
-box(L,L+.49,.02,W+.01,0,H-.012,WALL);ribs('x',L,0,W)
+
+if not BOTH:box(L,L+.49,.02,W+.01,0,H-.012,WALL);ribs('x',L,0,W)
 box(.46,L-.12,W-.1,W+.6,H,H+.3,TRIM,.05);box(L-.1,L+.6,-.1,W+.6,H,H+.3,TRIM,.05)
 box(0,L+.5,-.35,0,0,.45,TRIM,.05)            # cut line of the near wall
 nd=2 if W>20 else 1;bay=W/nd;J=(bay-DW)/2
@@ -253,6 +256,11 @@ for d in range(nd):                          # door frame(s), door rolled up
     box(.25,.4,y0+J,y0+bay-J,DH-.7,DH+.3,DOOR)
     for y in(y0+.45,y0+bay-.45):tube((-1.1,y,0),(-1.1,y,3.4),.32,BLUE,20,bev=.08)
 box(-.45,.44,-.15,W+.6,H,H+.3,TRIM,.05)
+if BOTH:
+    J=(W-DW)/2
+    box(L-.1,L+.55,-.1,J,.004,H-.01,WALL,.05);box(L-.1,L+.55,W-J,W+.1,.004,H-.01,WALL,.05);box(L-.05,L+.5,J-.1,W-J+.1,DH,H-.02,WALL,.05)
+    tube((L-.75,J,DH+.6),(L-.75,W-J,DH+.6),.62,DOOR,28);box(L-.2,L-.06,J,W-J,DH-.7,DH+.3,DOOR);box(L-.3,L+.22,0,W,0,.02,DARK)
+    for y in(.45,W-.45):tube((L+1.3,y,0),(L+1.3,y,3.4),.32,BLUE,20,bev=.08)
 n=max(2,round(L/14))
 for i in range(n):                           # lights and outlets on the far wall
     c=L*(i+.5)/n;box(c-2,c+2,W-.4,W-.08,H-1.6,H-1.25,LED,.05)
@@ -280,7 +288,7 @@ d=Vector((-.62,-1,.60)).normalized()
 cen=Vector((L/2-2,W/2,H*.4));cam.rotation_euler=(-d).to_track_quat('-Z','Y').to_euler()
 sc.render.resolution_x=RX;sc.render.resolution_y=RY
 from bpy_extras.object_utils import world_to_camera_view as wc
-P=[Vector((x,y,z)) for x in(-7,L+.6) for y in(-.6,W+.6) for z in(-.6,)]+[Vector((x,y,H+.3)) for x,y in((-.4,0),(-.4,W+.6),(L+.6,W+.6),(L+.6,0))]
+P=[Vector((x,y,z)) for x in(-7,XE) for y in(-.6,W+.6) for z in(-.6,)]+[Vector((x,y,H+.3)) for x,y in((-.4,0),(-.4,W+.6),(L+.6,W+.6),(L+.6,0))]
 dist=150
 for _ in range(40):                          # fit the unit to the frame
     cam.location=cen+d*dist;bpy.context.view_layer.update()

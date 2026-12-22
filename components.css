@@ -203,3 +203,16 @@ button { cursor: pointer; }
 @media (min-width: 768px) and (max-width: 1023px) {
   .hero-media::before { background: linear-gradient(to right, rgb(8 24 44 / .85), rgb(8 24 44 / .7) 65%, rgb(8 24 44 / .1)); }
 }
+
+/* Business name sits on the photo at every size */
+.hero .h1 span { display: block; }
+@media (max-width: 767px) {
+  .hero { display: grid; justify-items: center; padding-bottom: 28px; text-align: center; }
+  .hero-text { display: contents; }
+  .hero .hero-media { grid-area: 1 / 1; width: 100%; min-height: 300px; }
+  .hero .hero-media::before { background: linear-gradient(to top, rgb(8 24 44 / .85), rgb(8 24 44 / .55) 38%, rgb(8 24 44 / 0) 72%); }
+  .hero .h1 { grid-area: 1 / 1; z-index: 1; align-self: end; padding: 0 16px 20px; color: #fff; font-size: var(--text-3xl); line-height: 1.15; text-shadow: 0 1px 6px rgb(8 24 44 / .8); }
+  .hero .tag { margin-top: 20px; }
+  .hero .lead { margin: 12px 16px 20px; }
+}
+@media (min-width: 768px) { .hero .h1 { font-size: 3.25rem; line-height: 1.12; } }
