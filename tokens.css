@@ -3,18 +3,18 @@
   /* Brand */
   --primary: #1d5fa6;          /* main buttons, links, icons, outlines */
   --navy: #123a69;             /* header, phone banner, What you get */
-  --gray: #e6eaef;             /* About section */
+  --gray: #e6e9ec;             /* About section, notes, hover */
   --accent: #134a86;           /* text on the white hero button */
   --on-brand: #ffffff;         /* text on primary and accent */
 
   /* Neutrals */
   --ink: #141b24;              /* headings and strong text */
   --muted: #263345;              /* body copy and captions */
-  --line: #c9d5e2;             /* every border and divider */
-  --page: #dce6f1;             /* tinted sections and card headers */
-  --band: #eef3f8;             /* quick-start bar, tags */
+  --line: #ced4db;             /* every border and divider */
+  --page: #ffffff;             /* page background, Unit sizes, phone location area */
+  --band: #f1f3f5;             /* tags */
   --surface: #ffffff;          /* cards, header, plain sections */
-  --footer: #2a3441;           /* footer, step circles */
+  --footer: #2a3441;             /* dark gray: Measure section, footer, step circles */
   --star: #fbbc05;
 
   /* Type */
