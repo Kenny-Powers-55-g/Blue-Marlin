@@ -257,3 +257,9 @@ button { cursor: pointer; }
   .js .reveal { opacity: 1; translate: 0 0; }
 }
 @media (max-width: 374px) { .header .logo-mark { display: none; } .header .logo { white-space: nowrap; } }
+/* Phones: map on top, contact card below, so the pin is never covered */
+@media (max-width: 767px) {
+  .location { display: block; min-height: 0; background: var(--page); padding-bottom: 32px; }
+  .location-map { position: static; display: block; height: 320px; background: var(--line); }
+  .location-card { max-width: none; margin-top: 16px; }
+}
