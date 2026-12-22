@@ -271,5 +271,6 @@ button { cursor: pointer; }
 .size .copy { margin: 4px 0 0; }
 .size-door { margin: 8px 0 0; color: var(--ink); font-size: var(--text-sm); font-weight: 600; }
 .sizes-note { max-width: 60ch; margin: 32px auto 0; color: var(--muted); font-size: var(--text-sm); text-align: center; }
-.sizes-call { margin: 24px 0 0; text-align: center; }
+.sizes-call { margin: 32px 0 0; text-align: center; }
+.sizes-call .h4 { margin: 0 0 16px; }
 @media (max-width: 1023px) { .size { max-width: 460px; } }
