@@ -1,4 +1,4 @@
-// Menu, promo bar, gallery and scroll reveal. No libraries needed.
+// Menu and scroll reveal. No libraries needed.
 document.documentElement.classList.add("js");
 
 const menuButton = document.querySelector("[data-menu-button]");
@@ -15,21 +15,11 @@ if (menuButton && menu) {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && menu.classList.contains("is-open")) { setMenu(false); menuButton.focus(); }
   });
+  menu.parentElement.addEventListener("focusout", (e) => {
+    if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenu(false);
+  });
   menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
 }
-
-document.querySelector("[data-promo-close]")?.addEventListener("click", (e) => {
-  e.currentTarget.closest(".promo").hidden = true;
-});
-
-const main = document.querySelector("[data-gallery-main]");
-const thumbs = document.querySelectorAll(".thumb");
-thumbs.forEach((thumb) => thumb.addEventListener("click", () => {
-  const image = thumb.querySelector("img");
-  main.src = image.src;
-  main.alt = image.alt;
-  thumbs.forEach((t) => t.setAttribute("aria-pressed", String(t === thumb)));
-}));
 
 const reveals = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {

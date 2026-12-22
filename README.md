@@ -1,16 +1,19 @@
 # Blue Marlin Boat and RV Storage
 
-The website for Blue Marlin Boat and RV Storage in Houma, Louisiana. Open `index.html` in a browser to see it. There is no build step.
+The website for Blue Marlin Boat and RV Storage in Houma, Louisiana: https://kenny-powers-55-g.github.io/Blue-Marlin/
+
+Open `index.html` in a browser to see it. There is no build step. Changes pushed to `main` go live in a minute or two.
 
 | File | What it is |
 |---|---|
 | `index.html` | The home page |
-| `components.html` | Ready-made pieces to copy: price cards, offers, ratings, photo tiles and more |
-| `DESIGN.md` | The design rules |
 | `tokens.css` | Colours, fonts, sizes and spacing |
-| `components.css` | Styles for every component |
-| `script.js` | Menu, gallery and scroll animation |
+| `components.css` | Layout and styles |
+| `script.js` | Menu and scroll animation |
 | `images/` | Pictures |
+| `tools/render-units.py` | Draws the 3D unit pictures |
+
+The Google rating near the top is typed in by hand, so update it when the listing changes. If the web address changes, update it in `index.html` and `sitemap.xml`.
 
 ## Still to add
 

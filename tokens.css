@@ -2,11 +2,8 @@
 :root {
   /* Brand */
   --primary: #1d5fa6;          /* main buttons, links, icons, outlines */
-  --accent: #134a86;           /* promo bar, hero button, sale prices, final call to action */
+  --accent: #134a86;           /* text on the white hero button */
   --on-brand: #ffffff;         /* text on primary and accent */
-  --promo-ink: #123a69;        /* headline in the hero offer card */
-  --promo-label: #1d5fa6;      /* small label in the offer card */
-  --promo-band: #9cc6ea;       /* band in the offer card */
 
   /* Neutrals */
   --ink: #141b24;              /* headings and strong text */
@@ -15,14 +12,7 @@
   --page: #f9fafb;             /* tinted sections and card headers */
   --band: #f3f4f6;             /* quick-start bar, tags */
   --surface: #ffffff;          /* cards, header, plain sections */
-  --slate: #4a5768;            /* account button */
-  --charcoal: #4a5768;         /* secondary button */
-  --charcoal-hover: #3a4554;
   --footer: #2a3441;           /* footer, step circles */
-  --chip: #f1f5f9;
-  --chip-line: #e2e8f0;
-  --chip-ink: #45556c;
-  --open: #05df72;             /* "open now" dot */
   --star: #fbbc05;
 
   /* Type */
@@ -32,7 +22,6 @@
   --text-sm: 0.875rem;         /* 14 / 20 */
   --text-base: 1rem;           /* 16 / 24 */
   --text-lg: 1.125rem;         /* 18 / 28 */
-  --text-xl: 1.25rem;          /* 20 / 25 */
   --text-2xl: 1.5rem;          /* 24 / 32 */
   --text-3xl: 1.875rem;        /* 30 / 36 */
   --text-4xl: 2.25rem;         /* 36 / 45 */
@@ -44,13 +33,11 @@
   --r-lg: 8px;                 /* menus, small tiles */
   --r-xl: 12px;                /* cards */
   --r-2xl: 16px;               /* photos, floating cards */
-  --r-full: 999px;             /* chips, step circles */
 
   /* Depth */
   --shadow-sm: 0 1px 3px rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1);
-  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / .25);
 
   /* Layout */
   --container: 1280px;         /* 1248px of content + 16px each side */
