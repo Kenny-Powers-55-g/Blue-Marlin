@@ -66,7 +66,8 @@ address { font-style: normal; }
 .hero h1 { font: 700 clamp(2.5rem, 8.2vw, 7.5rem)/1.05 var(--font-display); letter-spacing: -.01em; text-shadow: 0 2px 24px rgb(8 20 44 / .45); }
 .hero h1 span { display: block; text-wrap: balance; }
 .hero-lines { display: grid; gap: 6px; margin-block: 24px 32px; font-size: 1.125rem; font-weight: 600; line-height: 1.5; text-wrap: balance; text-shadow: 0 1px 6px rgb(8 20 44 / .6); }
-.btn-hero { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 12px 36px; border-radius: var(--r); background: #fff; color: var(--navy); font-size: 1.25rem; font-weight: 700; transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease); }
+.btn-hero { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 12px 36px; border-radius: var(--r); background: #fff; color: var(--navy); font-size: 1.25rem; font-weight: 700; transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease); }
+.btn-hero .icon { width: 1.1em; height: 1.1em; }
 .btn-hero:hover { background: var(--primary); color: #fff; }
 .hero .rating { margin-top: 18px; text-shadow: 0 1px 6px rgb(8 20 44 / .7); }
 
