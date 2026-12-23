@@ -87,7 +87,6 @@ address { font-style: normal; }
 .unit-note { grid-column: 1 / -1; margin-top: 10px; color: var(--muted); font-size: 1rem; line-height: 1.45; }
 .sizes-call { display: grid; gap: 28px; margin-top: 40px; }
 .sizes-call .btn { margin-top: 16px; }
-.all-sizes { display: inline-block; margin-top: 24px; color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .sizes-note { max-width: 56ch; color: var(--muted); }
 
 /* What you get */

@@ -1,5 +1,6 @@
 # Draws the unit pictures used on the site. Needs: pip install bpy (Blender)
 # Usage: python render-units.py 30x14 30 14 72 1200 OUTPUT_FOLDER   (name, length, width, quality, pixels wide)
+# Names ending in -boat or -rv draw the versions for the boat storage and RV storage pages
 # 1 Blender unit = 1 foot. x: door(0) -> back wall(L); y: near side(0, cut away) -> far wall(W)
 import bpy,sys,math,bmesh
 from mathutils import Vector
@@ -67,7 +68,7 @@ def both(pts,yn,yf,t,m):   # same decal on near and far sides
     prof(pts,yn-t,yn+.02,m);prof(pts,yf-.02,yf+t,m)
 
 # ---------- vehicles: front/bow points to the door (-x) ----------
-def boat(x,yc,ln,beam,motors=1):
+def boat(x,yc,ln,beam,motors=1,jack=True):
     """trailered centre console; x = tip of trailer tongue. returns overall end x"""
     tg=4.2; bx=x+tg           # bow x
     zb=2.2; N=36; vs=[];K=9
@@ -135,12 +136,14 @@ def boat(x,yc,ln,beam,motors=1):
         tube((bx+ln*.25,yc+s*yo,zr),(x+1.2,yc+s*.15,zr),.2,STEEL,8)
         box(bx+ln*.42,st-.3,yc+s*beam*.27-.12,yc+s*beam*.27+.12,zb+.3,zb+.62,RUB,.04)
         wx=bx+ln*.70;wy=yc+s*(beam/2-.12)
-        for d in(-1.32,1.32):wheel(wx+d,wy,1.12,.72,s)
-        prof([(wx-2.75,1.5),(wx-2.35,2.45),(wx+2.35,2.45),(wx+2.75,1.5),(wx+2.6,1.5),(wx+2.25,2.35),(wx-2.25,2.35),(wx-2.6,1.5)],wy-.48,wy+.48,STEEL)
+        e=1.32 if ln>32 else 0                 # third axle on big boats
+        for d in((-2.64,0,2.64) if e else(-1.32,1.32)):wheel(wx+d,wy,1.12,.72,s)
+        prof([(wx-2.75-e,1.5),(wx-2.35-e,2.45),(wx+2.35+e,2.45),(wx+2.75+e,1.5),(wx+2.6+e,1.5),(wx+2.25+e,2.35),(wx-2.25-e,2.35),(wx-2.6-e,1.5)],wy-.48,wy+.48,STEEL)
         box(st-.3,st-.1,yc+s*yo-.35,yc+s*yo+.35,zr-.18,zr+.18,RED,.03)
     for q in(.42,.6,.85,.98):box(bx+ln*q-.12,bx+ln*q+.12,yc-yo,yc+yo,zr-.35,zr-.1,STEEL)
     box(x,x+1.5,yc-.14,yc+.14,zr-.2,zr+.15,STEEL,.03);box(x-.1,x+.45,yc-.24,yc+.24,zr-.12,zr+.3,DARK,.08)
-    tube((x+1.7,yc-.4,0.05),(x+1.7,yc-.4,2.9),.12,STEEL,12);wheel(x+1.7,yc-.4,.3,.22,-1)
+    if jack:tube((x+1.7,yc-.4,0.05),(x+1.7,yc-.4,2.9),.12,STEEL,12);wheel(x+1.7,yc-.4,.3,.22,-1)
+    else:tube((x+1.7,yc-.4,1.1),(x+1.7,yc-.4,3.3),.12,STEEL,12)
     tube((bx-.5,yc,zr),(bx-.2,yc,zb+dep*.85),.13,STEEL,10);ball((bx-.02,yc,zb+dep*.85),.22,RUB)
     return st+2.3
 def rvside(x0,x1,yn,yf,wins,m=GLASS):
@@ -173,7 +176,7 @@ def motorhome(x,yc,ln):
         tube((x+.9,yc+s*4.1,8.3),(x-.2,yc+s*4.95,7.6),.09,DARK,8);box(x-.35,x+.05,yc+s*4.95-.3,yc+s*4.95+.3,6.1,7.6,DARK,.12)
         wheel(f,yc+s*3.85,r,.85,s);wheel(rr,yc+s*3.85,r,.85,s)
         box(x+ln-.05,x+ln+.06,yc+s*3.6-.3,yc+s*3.6+.3,3,4.2,RED,.03)
-    rvside(x,x+ln,yn,yf,[(1.7,4.3,5.6,8.3),(9.2,12.6,6.7,9.2),(14.4,18.6,6.7,9.2),(21,23.4,7.2,9.2),(ln-9,ln-5.2,6.7,9.2)])
+    rvside(x,x+ln,yn,yf,[(1.7,4.3,5.6,8.3),(9.2,12.6,6.7,9.2),(14.4,18.6,6.7,9.2)]+([(21,23.4,7.2,9.2)] if ln>33 else [])+[(ln-9,ln-5.2,6.7,9.2)])
     swoosh(x+.8,ln-1.2,yn,yf,3.75)
     both(rrect(x+5.6,x+7.9,2.3,9.4,.18),yn,yf,.03,GRAY);both(rrect(x+5.68,x+7.82,2.38,9.32,.16),yn,yf,.045,WHITE);both(rrect(x+6.1,x+7.4,6.6,8.6,.16),yn,yf,.06,GLASS)
     for a in(9.8,13.4,17):
@@ -183,7 +186,7 @@ def motorhome(x,yc,ln):
     return x+ln
 def trailer(x,yc,ln,jack=True):
     """travel trailer, x = coupler tip"""
-    w=8.0;yn,yf=yc-w/2,yc+w/2;T=10.6;b=x+3.8;bl=ln-3.8;e=b+bl;wx=b+bl*.60;low=1.75;r=1.13
+    w=8.0;yn,yf=yc-w/2,yc+w/2;T=10.6;b=x+3.8;bl=ln-3.8;e=b+bl;wx=b+bl*(.60 if bl>21 else .68);low=1.75;r=1.13
     pts=[(b+.9,low),(b+.1,3.2),(b,5.2),(b+.35,8.2),(b+1.3,T-.35),(b+2.6,T),(e-.8,T),(e-.05,T-.8),(e,low+.3),(e-.3,low)]
     ar=[(wx+3.0,low),(wx+2.6,2.75),(wx-2.6,2.75),(wx-3.0,low)]
     prof(pts+ar,yn,yf,WHITE,.25)
@@ -196,7 +199,7 @@ def trailer(x,yc,ln,jack=True):
     for s in(-1,1):tube((x+2.3,yc+s*.55,1.8),(x+2.3,yc+s*.55,3.3),.5,WHITE,24,bev=.14)
     if jack:tube((x+1.3,yc,.05),(x+1.3,yc,3.3),.11,STEEL,12);box(x+1.05,x+1.55,yc-.25,yc+.25,0,.1,STEEL)
     prof([(b+.02,5.5),(b+.38,8.0),(b+.6,8.0),(b+.3,5.5)],yn+1.1,yf-1.1,GLASS,.1)
-    rvside(b,e,yn,yf,[(2.4,5.0,6.1,8.4),(10.6,14.6,6.1,8.4),(bl-5.4,bl-2.4,6.1,8.4)])
+    rvside(b,e,yn,yf,[(2.4,5.0,6.1,8.4)]+([(10.6,14.6,6.1,8.4)] if bl>21 else [])+[(bl-5.4,bl-2.4,6.1,8.4)])
     swoosh(b+.4,bl-.7,yn,yf,3.5)
     both(rrect(b+6.6,b+8.9,2.3,8.9,.18),yn,yf,.03,GRAY);both(rrect(b+6.68,b+8.82,2.38,8.82,.16),yn,yf,.045,WHITE);both(rrect(b+7.1,b+8.4,6.2,8.1,.16),yn,yf,.06,GLASS)
     tube((b+6,yn-.2,T-.7),(e-3,yn-.2,T-.7),.2,GRAY,14)
@@ -232,7 +235,7 @@ def person(x,y):  # 5 ft 10 in
     tube((x,y,4.6),(x,y,5.1),.17,PERS,14);ball((x,y,5.42),.36,PERS,(1.05,.88,1.15))
 
 # ---------- the unit ----------
-BOTH=name=='60x15'                          # doors at both ends
+BOTH=name.startswith('60x15')                          # doors at both ends
 XE=L+7 if BOTH else L+.6
 box(-7,XE,-.6,W+.6,-.6,0,CONC,.05)
 for gx in range(10,int(L),10):box(gx-.03,gx+.03,0,W,0,.012,DARK)
@@ -272,6 +275,12 @@ if name=='40x15':end=boat(1.8,yc+.2,28,9.0,2);person(3.2,2.4)
 if name=='50x15':end=motorhome(6,yc+.3,36);person(3.2,2.4)
 if name=='60x15':e=pickup(2.6,yc+.2);end=trailer(e,yc+.2,30,False);person(-4.2,4.6)
 if name=='50x30':end=motorhome(6,22.6,38);end=max(end,boat(5,8.2,24,8.5,2));person(3.2,2.4)
+if name=='50x15-boat':end=boat(2.4,yc+.2,34,9.6,3);person(3.2,2.4)
+if name=='60x15-boat':e=pickup(2.6,yc+.2);end=boat(e,yc+.2,28,9.0,2,False);person(-4.2,4.6)
+if name=='50x30-boat':end=boat(4,22.6,34,9.6,3);end=max(end,boat(5,8.2,24,8.5,2));person(3.2,2.4)
+if name=='30x14-rv':end=trailer(3.2,yc+.2,22);person(3.2,2.4)
+if name=='40x15-rv':end=motorhome(5,yc+.3,30);person(3.2,2.4)
+if name=='50x30-rv':end=motorhome(6,22.6,38);end=max(end,trailer(6,8.2,30));person(3.2,2.4)
 print(name,'contents end at',round(end,1),'of',L);assert end<L-1
 
 # ---------- light, camera ----------
