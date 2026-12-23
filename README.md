@@ -1,6 +1,6 @@
 # Blue Marlin Boat and RV Storage
 
-The website for Blue Marlin Boat and RV Storage in Houma, Louisiana: https://kenny-powers-55-g.github.io/Blue-Marlin/
+The website for Blue Marlin Boat and RV Storage in Houma, Louisiana: https://bluemarlinboatrvstorage.com/
 
 Open `index.html` in a browser to see it. There is no build step. Changes pushed to `main` go live in a minute or two.
 
