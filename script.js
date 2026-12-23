@@ -30,3 +30,19 @@ if ("IntersectionObserver" in window) {
 } else {
   reveals.forEach((el) => el.classList.add("is-in"));
 }
+
+// Photo gallery: tapping a small photo shows it large. Without JavaScript the links open the photo.
+document.querySelectorAll("[data-gallery]").forEach((gallery) => {
+  const photo = gallery.querySelector("figure img");
+  const caption = gallery.querySelector("figcaption");
+  gallery.addEventListener("click", (e) => {
+    const thumb = e.target.closest(".thumb");
+    if (!thumb || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    gallery.querySelector(".thumb[aria-current]")?.removeAttribute("aria-current");
+    thumb.setAttribute("aria-current", "true");
+    photo.src = thumb.href;
+    photo.alt = thumb.dataset.alt;
+    caption.textContent = thumb.dataset.caption;
+  });
+});

@@ -56,9 +56,8 @@ button { cursor: pointer; }
 .header-row > :last-child { justify-self: end; display: flex; gap: 8px; }
 .header-row > :first-child { justify-self: start; }
 .logo { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; font: 800 var(--text-base)/1.1 var(--font-heading); letter-spacing: -.01em; }
-.logo img { height: 40px; width: auto; }
 .logo small { display: block; margin-top: 2px; font: 600 10px/1.2 var(--font-body); letter-spacing: .04em; color: var(--muted); }
-.logo-mark { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: var(--r-md); background: var(--primary); color: var(--on-brand); }
+.logo-mark { flex: none; width: 104px; height: auto; }
 .menu { position: absolute; top: 100%; left: 16px; width: 288px; max-width: calc(100vw - 32px); padding-block: 8px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-xl); opacity: 0; visibility: hidden; translate: 0 -8px; transition: opacity 200ms var(--ease), translate 200ms var(--ease), visibility 200ms; }
 .menu.is-open { opacity: 1; visibility: visible; translate: 0 0; }
 .menu a:not(.btn) { display: block; padding: 12px 16px; font-size: var(--text-sm); line-height: 20px; font-weight: 500; }
@@ -151,7 +150,8 @@ button { cursor: pointer; }
   *, *::before, *::after { transition: none !important; }
   .js .reveal { opacity: 1; translate: 0 0; }
 }
-@media (max-width: 374px) { .header .logo-mark { display: none; } .header .logo { white-space: nowrap; } }
+@media (max-width: 345px) { .header-row .logo .logo-mark { width: 70px; } }
+@media (max-width: 374px) { .header .logo-mark { width: 92px; } .header .logo { white-space: nowrap; gap: 6px; } }
 /* Phones: map on top, contact card below, so the pin is never covered */
 @media (max-width: 767px) {
   .location { display: block; min-height: 0; background: var(--page); padding-bottom: 32px; }
@@ -282,3 +282,14 @@ button { cursor: pointer; }
 
 /* Location card: call-first note */
 .call-first { margin-block: 16px; padding: 10px 12px; border-radius: var(--r-lg); background: var(--gray); color: var(--ink); font-size: var(--text-sm); font-weight: 600; line-height: 1.45; text-wrap: balance; }
+
+/* Photo gallery in About */
+.gallery, .gallery figure { min-width: 0; margin: 0; }
+.gallery .about-photo { display: block; aspect-ratio: 3 / 2; object-fit: cover; }
+.gallery figcaption { margin-top: 10px; color: var(--muted); font-size: var(--text-sm); font-weight: 600; }
+.thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px; }
+.thumb { display: block; overflow: hidden; border-radius: var(--r-md); outline-offset: 2px; }
+.thumb img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; opacity: .75; transition: opacity var(--fast) var(--ease); }
+.thumb:hover img, .thumb[aria-current] img { opacity: 1; }
+.thumb[aria-current] { box-shadow: 0 0 0 3px var(--primary); }
+@media (max-width: 479px) { .thumbs { grid-template-columns: repeat(3, 1fr); } }
