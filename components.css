@@ -87,6 +87,7 @@ address { font-style: normal; }
 .unit-note { grid-column: 1 / -1; margin-top: 10px; color: var(--muted); font-size: 1rem; line-height: 1.45; }
 .sizes-call { display: grid; gap: 28px; margin-top: 40px; }
 .sizes-call .btn { margin-top: 16px; }
+.all-sizes { display: inline-block; margin-top: 24px; color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .sizes-note { max-width: 56ch; color: var(--muted); }
 
 /* What you get */
@@ -197,8 +198,8 @@ address { font-style: normal; }
   [id] { scroll-margin-top: 48px; }
   .callbar, .menu-button { display: none; }
   .header .logo-mark { width: 270px; }
-  .menu { display: flex; gap: 32px; }
-  .menu a { padding-block: 14px; border-bottom: 2px solid transparent; font-size: 1.1875rem; white-space: nowrap; }
+  .menu { display: flex; gap: clamp(18px, 2.1vw, 30px); }
+  .menu a { padding-block: 14px; border-bottom: 2px solid transparent; font-size: clamp(1.0625rem, 1.32vw, 1.1875rem); white-space: nowrap; }
   .menu a:hover, .menu a[aria-current] { border-color: currentColor; }
   .section-head { margin-bottom: 56px; }
   .lead { font-size: 1.25rem; }
