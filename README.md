@@ -21,4 +21,4 @@ After changing `tokens.css`, `components.css` or `script.js`, change its `?v=` n
 
 - Logo and more photos of the facility
 
-Icons are from [Lucide](https://lucide.dev) (ISC licence). Montserrat and Open Sans are under the SIL Open Font License.
+Icons are from [Lucide](https://lucide.dev) (ISC licence). Playfair Display and Open Sans are under the SIL Open Font License.
