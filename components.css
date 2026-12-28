@@ -61,6 +61,7 @@ address { font-style: normal; }
 /* Top photo */
 .hero { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 540px; padding: 56px 16px 72px; overflow: hidden; color: #fff; text-align: center; }
 .hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero picture { position: absolute; inset: 0; z-index: -2; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgb(11 40 78 / .72), rgb(11 40 78 / .5) 45%, rgb(11 40 78 / .78)); }
 .hero-text { display: grid; justify-items: center; }
 .hero h1 { font: 700 clamp(2.5rem, 8.2vw, 7.5rem)/1.05 var(--font-display); letter-spacing: -.01em; text-shadow: 0 2px 24px rgb(8 20 44 / .45); }
@@ -103,6 +104,8 @@ address { font-style: normal; }
 .band { width: 100%; height: 260px; object-fit: cover; object-position: 60% 60%; }
 .about { display: grid; gap: 40px; }
 .about .rating { margin-top: 12px; }
+.lead a { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.story { display: grid; gap: 16px; margin-block: 20px 28px; color: var(--muted); font-size: 1.125rem; text-wrap: pretty; }
 .facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; margin-block: 28px; border-bottom: 1px solid var(--line); }
 .facts li { padding-block: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 1rem; line-height: 1.45; }
 .facts strong { display: block; color: var(--ink); font-size: 1.125rem; }
