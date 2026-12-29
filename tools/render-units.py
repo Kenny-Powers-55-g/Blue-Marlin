@@ -270,7 +270,7 @@ for i in range(n):                           # lights and outlets on the far wal
     box(c+3-.2,c+3+.2,W-.17,W-.08,3.6,4.25,WHITE,.03);box(c+3-.1,c+3+.1,W-.19,W-.1,3.75,4.1,DARK)
 
 yc=W/2
-if name=='30x14':end=boat(2.2,yc+.2,20,8.0,1);person(3.2,2.4)
+if name=='30x14':end=boat(.45,yc+.2,22,8.3,1);person(3.2,2.4)
 if name=='40x15':end=boat(1.8,yc+.2,28,9.0,2);person(3.2,2.4)
 if name=='50x15':end=motorhome(6,yc+.3,36);person(3.2,2.4)
 if name=='60x15':e=pickup(2.6,yc+.2);end=trailer(e,yc+.2,30,False);person(-4.2,4.6)
